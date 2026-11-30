@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             tlpPaymentsMain = new TableLayoutPanel();
             pnlPaymentsHeader = new Panel();
             tlpPaymentsHeader = new TableLayoutPanel();
@@ -933,27 +933,27 @@
             dgvPaymentHistory.BackgroundColor = Color.White;
             dgvPaymentHistory.BorderStyle = BorderStyle.None;
             dgvPaymentHistory.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(245, 242, 236);
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle4.ForeColor = Color.FromArgb(85, 100, 120);
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dgvPaymentHistory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(245, 242, 236);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(85, 100, 120);
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvPaymentHistory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvPaymentHistory.ColumnHeadersHeight = 32;
             dgvPaymentHistory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvPaymentHistory.ColumnHeadersVisible = false;
             dgvPaymentHistory.Columns.AddRange(new DataGridViewColumn[] { colReceiptNumber, colPaymentGuest, colPaymentBooking, colPaymentMethod, colPaymentAmount, colPaymentDate });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(25, 45, 68);
-            dataGridViewCellStyle6.Padding = new Padding(6, 0, 6, 0);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(250, 242, 222);
-            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(25, 45, 68);
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgvPaymentHistory.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(25, 45, 68);
+            dataGridViewCellStyle3.Padding = new Padding(6, 0, 6, 0);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 242, 222);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(25, 45, 68);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvPaymentHistory.DefaultCellStyle = dataGridViewCellStyle3;
             dgvPaymentHistory.Dock = DockStyle.Fill;
             dgvPaymentHistory.EnableHeadersVisualStyles = false;
             dgvPaymentHistory.GridColor = Color.FromArgb(235, 230, 220);
@@ -1007,9 +1007,9 @@
             // colPaymentAmount
             // 
             colPaymentAmount.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle5.Format = "N2";
-            colPaymentAmount.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle2.Format = "N2";
+            colPaymentAmount.DefaultCellStyle = dataGridViewCellStyle2;
             colPaymentAmount.FillWeight = 110F;
             colPaymentAmount.HeaderText = "AMOUNT (GHS)";
             colPaymentAmount.MinimumWidth = 6;
