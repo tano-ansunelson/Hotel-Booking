@@ -1037,6 +1037,7 @@
             btnConfirmBooking.TabIndex = 0;
             btnConfirmBooking.Text = "Confirm Booking";
             btnConfirmBooking.UseVisualStyleBackColor = false;
+            btnConfirmBooking.Click += btnConfirmBooking_Click_1;
             // 
             // btnCancelBooking
             // 

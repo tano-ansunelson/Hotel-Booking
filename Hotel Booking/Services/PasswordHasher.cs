@@ -19,7 +19,7 @@ public static class PasswordHasher
     }
 
 
-    public static bool verify(string password, string stored)
+    public static bool Verify(string password, string stored)
     {
         var parts = stored.Split('.');
         if (parts.Length != 3) return false;

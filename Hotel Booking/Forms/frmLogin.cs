@@ -57,63 +57,117 @@ namespace Hotel_Booking
 
         private void btnSignIn_Click(object sender, EventArgs e)
         {
-
-
-
-            lbError.Visible = false;
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
-
             if (username.Length == 0 || password.Length == 0)
             {
-                ShowError("Please enter username and password");
+                MessageBox.Show("Enter your username and password.");
                 return;
             }
-
-
-            if (_failedAttempts >= 5)
-            {
-                ShowError("Too many failed attempts. Please try again later.");
-                return;
-            }
-
-
 
             try
             {
                 User? user = _users.GetByUsername(username);
 
-                if (user == null || !user.IsActive || !PasswordHasher.verify(password, user.PasswordHash))
+                if (user == null)
                 {
-                    _failedAttempts++;
-                    ShowError("Invalid username or password");
+                    MessageBox.Show("DEBUG: no user named '" + username + "'.");
+                    return;
+                }
+                if (!user.IsActive)
+                {
+                    MessageBox.Show("DEBUG: this user is inactive.");
+                    return;
+                }
+                if (!PasswordHasher.Verify(password, user.PasswordHash))
+                {
+                    MessageBox.Show("DEBUG: wrong password.");
                     txtPassword.Clear();
-                    txtPassword.Focus();
                     return;
                 }
 
-                _failedAttempts = 0;
                 Session.CurrentUser = user;
-                Hide();
-                var main = new frmMain();
-                main.FormClosed += (s, args) => Close();                //{
-                //    //if (main.LoggedOut)
-                //    //{
-                //    //    Session.CurrentUser = null;
-                //    //    txtPassword.Clear();
-                //    //    Show();
-                //    //}
-                //    else Close();
-                //};
-                main.Close();
+
+                var main = new frmMain();               // build first: any error is caught below
+                main.FormClosed += (s, args) =>
+                {
+                    if (main.LoggedOut)
+                    {
+                        Session.CurrentUser = null;
+                        txtPassword.Clear();
+                        Show();
+                    }
+                    else Close();
+                };
+                main.Show();
+                Hide();                                  // hide the login only after main is up
             }
             catch (Exception ex)
             {
-                ShowError("Cannot reach the database: " + ex.Message);
-
+                MessageBox.Show(ex.ToString(), "Sign-in failed");
             }
         }
+
+        //private void btnSignIn_Click(object sender, EventArgs e)
+        //{
+
+
+
+        //    lbError.Visible = false;
+        //    string username = txtUsername.Text.Trim();
+        //    string password = txtPassword.Text;
+
+
+        //    if (username.Length == 0 || password.Length == 0)
+        //    {
+        //        ShowError("Please enter username and password");
+        //        return;
+        //    }
+
+
+        //    if (_failedAttempts >= 5)
+        //    {
+        //        ShowError("Too many failed attempts. Please try again later.");
+        //        return;
+        //    }
+
+
+
+        //    try
+        //    {
+        //        User? user = _users.GetByUsername(username);
+
+        //        if (user == null || !user.IsActive || !PasswordHasher.verify(password, user.PasswordHash))
+        //        {
+        //            _failedAttempts++;
+        //            ShowError("Invalid username or password");
+        //            txtPassword.Clear();
+        //            txtPassword.Focus();
+        //            return;
+        //        }
+
+        //        _failedAttempts = 0;
+        //        Session.CurrentUser = user;
+        //        Hide();
+        //        var main = new frmMain();
+        //        main.FormClosed += (s, args) => Close();                //{
+        //        //    //if (main.LoggedOut)
+        //        //    //{
+        //        //    //    Session.CurrentUser = null;
+        //        //    //    txtPassword.Clear();
+        //        //    //    Show();
+        //        //    //}
+        //        //    else Close();
+        //        //};
+        //        main.Close();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ShowError("Cannot reach the database: " + ex.Message);
+
+        //    }
+        //}
 
 
 

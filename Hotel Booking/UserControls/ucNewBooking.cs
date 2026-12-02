@@ -216,7 +216,7 @@ public partial class ucNewBooking : UserControl
         SearchRooms();
     }
 
-    private void btnConfirmBooking_Click(object sender, EventArgs e)
+    private void btnConfirmBooking_Click_1(object sender, EventArgs e)
     {
         if (_selectedRoom == null)
         {
@@ -269,6 +269,11 @@ public partial class ucNewBooking : UserControl
     }
 
     private void btnCancelBooking_Click(object sender, EventArgs e) => ResetForm();
+
+    //////private void btnConfirmBooking_Click_1(object sender, EventArgs e)
+    //////{
+
+    //////}
 }
 
 
