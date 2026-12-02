@@ -16,7 +16,7 @@ public enum RoomStatus
     Occupied,
     Reserved,
     Cleaning,
-    outOfService
+    OutOfService
 }
 
 public enum BookingStatus

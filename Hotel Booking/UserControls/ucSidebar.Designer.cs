@@ -43,7 +43,7 @@
             btnPayments = new Button();
             btnReports = new Button();
             pnlUserProfile = new Panel();
-            label1 = new Label();
+            lblRole = new Label();
             lblUserName = new Label();
             lblUserInitials = new Label();
             tlpSidebar.SuspendLayout();
@@ -72,6 +72,7 @@
             tlpSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 65F));
             tlpSidebar.Size = new Size(235, 775);
             tlpSidebar.TabIndex = 1;
+            tlpSidebar.Paint += tlpSidebar_Paint;
             // 
             // pnlSidebarLogo
             // 
@@ -301,7 +302,7 @@
             // 
             // pnlUserProfile
             // 
-            pnlUserProfile.Controls.Add(label1);
+            pnlUserProfile.Controls.Add(lblRole);
             pnlUserProfile.Controls.Add(lblUserName);
             pnlUserProfile.Controls.Add(lblUserInitials);
             pnlUserProfile.Dock = DockStyle.Fill;
@@ -310,15 +311,15 @@
             pnlUserProfile.Size = new Size(199, 59);
             pnlUserProfile.TabIndex = 2;
             // 
-            // label1
+            // lblRole
             // 
-            label1.AutoSize = true;
-            label1.ForeColor = Color.LightBlue;
-            label1.Location = new Point(58, 29);
-            label1.Name = "label1";
-            label1.Size = new Size(91, 20);
-            label1.TabIndex = 2;
-            label1.Text = "Receptionist";
+            lblRole.AutoSize = true;
+            lblRole.ForeColor = Color.LightBlue;
+            lblRole.Location = new Point(58, 29);
+            lblRole.Name = "lblRole";
+            lblRole.Size = new Size(91, 20);
+            lblRole.TabIndex = 2;
+            lblRole.Text = "Receptionist";
             // 
             // lblUserName
             // 
@@ -374,7 +375,7 @@
         private Button btnPayments;
         private Button btnReports;
         private Panel pnlUserProfile;
-        private Label label1;
+        private Label lblRole;
         private Label lblUserName;
         private Label lblUserInitials;
         private PictureBox pbLogo;

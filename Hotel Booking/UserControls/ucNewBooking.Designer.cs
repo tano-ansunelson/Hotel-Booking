@@ -28,12 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             tlpBookingMain = new TableLayoutPanel();
             pnlBookingHeader = new Panel();
             tlpHeader = new TableLayoutPanel();
@@ -49,8 +49,8 @@
             lblStepConfirm = new Label();
             pnlSearchFilters = new Panel();
             tableLayoutPanel1 = new TableLayoutPanel();
-            dtpCheckIn = new Panel();
-            dateTimePicker1 = new DateTimePicker();
+            pnlCheckInField = new Panel();
+            dtpCheckIn = new DateTimePicker();
             lblCheckIn = new Label();
             panel2 = new Panel();
             dtpCheckOut = new DateTimePicker();
@@ -110,7 +110,7 @@
             flpBookingSteps.SuspendLayout();
             pnlSearchFilters.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
-            dtpCheckIn.SuspendLayout();
+            pnlCheckInField.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
             panel4.SuspendLayout();
@@ -149,6 +149,7 @@
             tlpBookingMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpBookingMain.Size = new Size(1337, 781);
             tlpBookingMain.TabIndex = 0;
+            tlpBookingMain.Paint += tlpBookingMain_Paint;
             // 
             // pnlBookingHeader
             // 
@@ -323,7 +324,7 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 19F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 13F));
-            tableLayoutPanel1.Controls.Add(dtpCheckIn, 0, 0);
+            tableLayoutPanel1.Controls.Add(pnlCheckInField, 0, 0);
             tableLayoutPanel1.Controls.Add(panel2, 1, 0);
             tableLayoutPanel1.Controls.Add(panel3, 2, 0);
             tableLayoutPanel1.Controls.Add(panel4, 3, 0);
@@ -338,25 +339,25 @@
             tableLayoutPanel1.Size = new Size(1277, 58);
             tableLayoutPanel1.TabIndex = 0;
             // 
+            // pnlCheckInField
+            // 
+            pnlCheckInField.Controls.Add(dtpCheckIn);
+            pnlCheckInField.Controls.Add(lblCheckIn);
+            pnlCheckInField.Dock = DockStyle.Fill;
+            pnlCheckInField.Location = new Point(3, 3);
+            pnlCheckInField.Name = "pnlCheckInField";
+            pnlCheckInField.Size = new Size(198, 52);
+            pnlCheckInField.TabIndex = 0;
+            // 
             // dtpCheckIn
             // 
-            dtpCheckIn.Controls.Add(dateTimePicker1);
-            dtpCheckIn.Controls.Add(lblCheckIn);
-            dtpCheckIn.Dock = DockStyle.Fill;
-            dtpCheckIn.Location = new Point(3, 3);
+            dtpCheckIn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            dtpCheckIn.CustomFormat = "dd MMM yyyy";
+            dtpCheckIn.Format = DateTimePickerFormat.Custom;
+            dtpCheckIn.Location = new Point(15, 22);
             dtpCheckIn.Name = "dtpCheckIn";
-            dtpCheckIn.Size = new Size(198, 52);
-            dtpCheckIn.TabIndex = 0;
-            // 
-            // dateTimePicker1
-            // 
-            dateTimePicker1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            dateTimePicker1.CustomFormat = "dd MMM yyyy";
-            dateTimePicker1.Format = DateTimePickerFormat.Custom;
-            dateTimePicker1.Location = new Point(15, 22);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(145, 27);
-            dateTimePicker1.TabIndex = 1;
+            dtpCheckIn.Size = new Size(145, 27);
+            dtpCheckIn.TabIndex = 1;
             // 
             // lblCheckIn
             // 
@@ -580,14 +581,14 @@
             dgvAvailableRooms.BackgroundColor = Color.White;
             dgvAvailableRooms.BorderStyle = BorderStyle.None;
             dgvAvailableRooms.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = Color.FromArgb(245, 242, 236);
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle7.ForeColor = Color.FromArgb(85, 100, 120);
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.True;
-            dgvAvailableRooms.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(245, 242, 236);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(85, 100, 120);
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvAvailableRooms.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvAvailableRooms.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAvailableRooms.Columns.AddRange(new DataGridViewColumn[] { colRoomNumber, colRoomType, colBeds, colRate, colSelectRoom });
             dgvAvailableRooms.Dock = DockStyle.Fill;
@@ -607,12 +608,12 @@
             // 
             // colRoomNumber
             // 
-            dataGridViewCellStyle8.BackColor = Color.White;
-            dataGridViewCellStyle8.ForeColor = Color.FromArgb(25, 45, 68);
-            dataGridViewCellStyle8.Padding = new Padding(8, 0, 8, 0);
-            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(250, 242, 222);
-            dataGridViewCellStyle8.SelectionForeColor = Color.FromArgb(25, 45, 68);
-            colRoomNumber.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(25, 45, 68);
+            dataGridViewCellStyle2.Padding = new Padding(8, 0, 8, 0);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(250, 242, 222);
+            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(25, 45, 68);
+            colRoomNumber.DefaultCellStyle = dataGridViewCellStyle2;
             colRoomNumber.FillWeight = 20F;
             colRoomNumber.HeaderText = "ROOM";
             colRoomNumber.MinimumWidth = 6;
@@ -621,12 +622,12 @@
             // 
             // colRoomType
             // 
-            dataGridViewCellStyle9.BackColor = Color.White;
-            dataGridViewCellStyle9.ForeColor = Color.FromArgb(25, 45, 68);
-            dataGridViewCellStyle9.Padding = new Padding(8, 0, 8, 0);
-            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(250, 242, 222);
-            dataGridViewCellStyle9.SelectionForeColor = Color.FromArgb(25, 45, 68);
-            colRoomType.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(25, 45, 68);
+            dataGridViewCellStyle3.Padding = new Padding(8, 0, 8, 0);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 242, 222);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(25, 45, 68);
+            colRoomType.DefaultCellStyle = dataGridViewCellStyle3;
             colRoomType.FillWeight = 25F;
             colRoomType.HeaderText = "TYPE";
             colRoomType.MinimumWidth = 6;
@@ -635,12 +636,12 @@
             // 
             // colBeds
             // 
-            dataGridViewCellStyle10.BackColor = Color.White;
-            dataGridViewCellStyle10.ForeColor = Color.FromArgb(25, 45, 68);
-            dataGridViewCellStyle10.Padding = new Padding(8, 0, 8, 0);
-            dataGridViewCellStyle10.SelectionBackColor = Color.FromArgb(250, 242, 222);
-            dataGridViewCellStyle10.SelectionForeColor = Color.FromArgb(25, 45, 68);
-            colBeds.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(25, 45, 68);
+            dataGridViewCellStyle4.Padding = new Padding(8, 0, 8, 0);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(250, 242, 222);
+            dataGridViewCellStyle4.SelectionForeColor = Color.FromArgb(25, 45, 68);
+            colBeds.DefaultCellStyle = dataGridViewCellStyle4;
             colBeds.FillWeight = 50F;
             colBeds.HeaderText = "BEDS";
             colBeds.MinimumWidth = 6;
@@ -649,12 +650,12 @@
             // 
             // colRate
             // 
-            dataGridViewCellStyle11.BackColor = Color.White;
-            dataGridViewCellStyle11.ForeColor = Color.FromArgb(25, 45, 68);
-            dataGridViewCellStyle11.Padding = new Padding(8, 0, 8, 0);
-            dataGridViewCellStyle11.SelectionBackColor = Color.FromArgb(250, 242, 222);
-            dataGridViewCellStyle11.SelectionForeColor = Color.FromArgb(25, 45, 68);
-            colRate.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle5.BackColor = Color.White;
+            dataGridViewCellStyle5.ForeColor = Color.FromArgb(25, 45, 68);
+            dataGridViewCellStyle5.Padding = new Padding(8, 0, 8, 0);
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(250, 242, 222);
+            dataGridViewCellStyle5.SelectionForeColor = Color.FromArgb(25, 45, 68);
+            colRate.DefaultCellStyle = dataGridViewCellStyle5;
             colRate.FillWeight = 30F;
             colRate.HeaderText = "RATE / NIGHT";
             colRate.MinimumWidth = 6;
@@ -663,13 +664,13 @@
             // 
             // colSelectRoom
             // 
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle12.BackColor = Color.White;
-            dataGridViewCellStyle12.ForeColor = Color.FromArgb(25, 45, 68);
-            dataGridViewCellStyle12.Padding = new Padding(8, 0, 8, 0);
-            dataGridViewCellStyle12.SelectionBackColor = Color.FromArgb(250, 242, 222);
-            dataGridViewCellStyle12.SelectionForeColor = Color.FromArgb(25, 45, 68);
-            colSelectRoom.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(25, 45, 68);
+            dataGridViewCellStyle6.Padding = new Padding(8, 0, 8, 0);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(250, 242, 222);
+            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(25, 45, 68);
+            colSelectRoom.DefaultCellStyle = dataGridViewCellStyle6;
             colSelectRoom.FlatStyle = FlatStyle.Flat;
             colSelectRoom.HeaderText = "";
             colSelectRoom.MinimumWidth = 6;
@@ -1036,6 +1037,7 @@
             btnConfirmBooking.TabIndex = 0;
             btnConfirmBooking.Text = "Confirm Booking";
             btnConfirmBooking.UseVisualStyleBackColor = false;
+            btnConfirmBooking.Click += btnConfirmBooking_Click_1;
             // 
             // btnCancelBooking
             // 
@@ -1049,6 +1051,7 @@
             btnCancelBooking.TabIndex = 1;
             btnCancelBooking.Text = "Cancel";
             btnCancelBooking.UseVisualStyleBackColor = true;
+            btnCancelBooking.Click += btnCancelBooking_Click;
             // 
             // ucNewBooking
             // 
@@ -1070,8 +1073,8 @@
             pnlSearchFilters.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
-            dtpCheckIn.ResumeLayout(false);
-            dtpCheckIn.PerformLayout();
+            pnlCheckInField.ResumeLayout(false);
+            pnlCheckInField.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             panel3.ResumeLayout(false);
@@ -1116,9 +1119,9 @@
         private Label lblStepConfirm;
         private Panel pnlSearchFilters;
         private TableLayoutPanel tableLayoutPanel1;
-        private Panel dtpCheckIn;
+        private Panel pnlCheckInField;
         private Label lblCheckIn;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtpCheckIn;
         private Panel panel2;
         private DateTimePicker dtpCheckOut;
         private Label lblCheckOut;

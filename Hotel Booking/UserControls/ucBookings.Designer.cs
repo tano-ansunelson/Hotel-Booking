@@ -84,7 +84,7 @@
             lblDetailCheckInValue = new Label();
             lblDetailCheckOutValue = new Label();
             lblDetailGuestsValue = new Label();
-            label1 = new Label();
+            lblDetailTotalValue = new Label();
             lblDetailPaidValue = new Label();
             pnlBookingNotes = new Panel();
             tlpBookingNotes = new TableLayoutPanel();
@@ -135,6 +135,7 @@
             tlpBookingsMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpBookingsMain.Size = new Size(1306, 851);
             tlpBookingsMain.TabIndex = 0;
+            tlpBookingsMain.Paint += tlpBookingsMain_Paint;
             // 
             // pnlBookingsHeader
             // 
@@ -672,7 +673,7 @@
             tableLayoutPanel2.Controls.Add(lblDetailCheckInValue, 1, 1);
             tableLayoutPanel2.Controls.Add(lblDetailCheckOutValue, 1, 2);
             tableLayoutPanel2.Controls.Add(lblDetailGuestsValue, 1, 3);
-            tableLayoutPanel2.Controls.Add(label1, 1, 4);
+            tableLayoutPanel2.Controls.Add(lblDetailTotalValue, 1, 4);
             tableLayoutPanel2.Controls.Add(lblDetailPaidValue, 1, 5);
             tableLayoutPanel2.Dock = DockStyle.Fill;
             tableLayoutPanel2.Location = new Point(12, 8);
@@ -813,18 +814,18 @@
             lblDetailGuestsValue.Text = "2 adults";
             lblDetailGuestsValue.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // label1
+            // lblDetailTotalValue
             // 
-            label1.AutoSize = true;
-            label1.Dock = DockStyle.Fill;
-            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.FromArgb(25, 45, 68);
-            label1.Location = new Point(145, 116);
-            label1.Name = "label1";
-            label1.Size = new Size(168, 29);
-            label1.TabIndex = 10;
-            label1.Text = "GHS 2,242.50";
-            label1.TextAlign = ContentAlignment.MiddleRight;
+            lblDetailTotalValue.AutoSize = true;
+            lblDetailTotalValue.Dock = DockStyle.Fill;
+            lblDetailTotalValue.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDetailTotalValue.ForeColor = Color.FromArgb(25, 45, 68);
+            lblDetailTotalValue.Location = new Point(145, 116);
+            lblDetailTotalValue.Name = "lblDetailTotalValue";
+            lblDetailTotalValue.Size = new Size(168, 29);
+            lblDetailTotalValue.TabIndex = 10;
+            lblDetailTotalValue.Text = "GHS 2,242.50";
+            lblDetailTotalValue.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblDetailPaidValue
             // 
@@ -1055,7 +1056,7 @@
         private Label lblDetailCheckInValue;
         private Label lblDetailCheckOutValue;
         private Label lblDetailGuestsValue;
-        private Label label1;
+        private Label lblDetailTotalValue;
         private Label lblDetailPaidValue;
         private Panel pnlBookingNotes;
         private TableLayoutPanel tlpBookingNotes;

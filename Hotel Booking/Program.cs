@@ -18,7 +18,28 @@ namespace Hotel_Booking
                 return;
             }
 
-            Application.Run(new frmMain());
+            Application.Run(new frmLogin());
+
+            var users = new Hotel_Booking.Repository.UserRepository();
+            if (!users.AnyUsers())
+            {
+
+                users.Add(new Hotel_Booking.Models.User
+                {
+                    Username = "admin",
+                    PasswordHash = Hotel_Booking.Services.PasswordHasher.Hash("Admin@123"),
+                    FullName = "System Administrator",
+                    Role = Hotel_Booking.Models.UserRole.Admin
+                });
+                users.Add(new Hotel_Booking.Models.User
+                {
+                    Username = "ama",
+                    PasswordHash = Hotel_Booking.Services.PasswordHasher.Hash("Ama@123"),
+                    FullName = "Ama Mensah",
+                    Role = Hotel_Booking.Models.UserRole.Receptionist
+                });
+            }
         }
     }
 }
+

@@ -30,6 +30,7 @@ public class Booking
 
     // Filled by JOINs
     public string GuestName { get; set; } = string.Empty;
+    public string GuestPhone { get; set; } = string.Empty;
     public string RoomNumber { get; set; } = string.Empty;
     public string RoomTypeName { get; set; } = string.Empty;
     public decimal PaidAmount { get; set; }

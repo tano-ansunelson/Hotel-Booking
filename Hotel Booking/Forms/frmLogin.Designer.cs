@@ -42,8 +42,8 @@
             pnlLogo = new Panel();
             lblLogoIcon = new Label();
             pnlLogin = new Panel();
-            lbError = new Label();
             pnlLoginContent = new Panel();
+            lbError = new Label();
             lblAccessInfo = new Label();
             btnSignIn = new Button();
             lnkForgotPassword = new LinkLabel();
@@ -227,7 +227,6 @@
             // pnlLogin
             // 
             pnlLogin.BackColor = Color.FromArgb(245, 243, 239);
-            pnlLogin.Controls.Add(lbError);
             pnlLogin.Controls.Add(pnlLoginContent);
             pnlLogin.Dock = DockStyle.Fill;
             pnlLogin.Location = new Point(551, 0);
@@ -237,19 +236,10 @@
             pnlLogin.Size = new Size(551, 674);
             pnlLogin.TabIndex = 1;
             // 
-            // lbError
-            // 
-            lbError.ForeColor = Color.FromArgb(184, 58, 50);
-            lbError.Location = new Point(60, 478);
-            lbError.Name = "lbError";
-            lbError.Size = new Size(380, 22);
-            lbError.TabIndex = 1;
-            lbError.Text = "Error message";
-            lbError.Visible = false;
-            // 
             // pnlLoginContent
             // 
             pnlLoginContent.Anchor = AnchorStyles.None;
+            pnlLoginContent.Controls.Add(lbError);
             pnlLoginContent.Controls.Add(lblAccessInfo);
             pnlLoginContent.Controls.Add(btnSignIn);
             pnlLoginContent.Controls.Add(lnkForgotPassword);
@@ -266,6 +256,17 @@
             pnlLoginContent.Name = "pnlLoginContent";
             pnlLoginContent.Size = new Size(414, 415);
             pnlLoginContent.TabIndex = 0;
+            // 
+            // lbError
+            // 
+            lbError.ForeColor = Color.FromArgb(184, 58, 50);
+            lbError.Location = new Point(21, 296);
+            lbError.Name = "lbError";
+            lbError.Size = new Size(380, 22);
+            lbError.TabIndex = 1;
+            lbError.Text = "Error message";
+            lbError.Visible = false;
+            lbError.Click += lbError_Click;
             // 
             // lblAccessInfo
             // 

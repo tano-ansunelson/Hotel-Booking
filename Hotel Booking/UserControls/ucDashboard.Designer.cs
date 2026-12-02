@@ -28,12 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             tlpDashboard = new TableLayoutPanel();
             tlpDashboardStats = new TableLayoutPanel();
             pnlAvailableRooms = new Panel();
             lblAvailableDescription = new Label();
-            label2 = new Label();
+            lblAvailableValue = new Label();
             lblAvailableTitle = new Label();
             pnlOccupancy = new Panel();
             lblOccupancyDescription = new Label();
@@ -178,7 +178,7 @@
             pnlAvailableRooms.BackColor = Color.White;
             pnlAvailableRooms.BorderStyle = BorderStyle.FixedSingle;
             pnlAvailableRooms.Controls.Add(lblAvailableDescription);
-            pnlAvailableRooms.Controls.Add(label2);
+            pnlAvailableRooms.Controls.Add(lblAvailableValue);
             pnlAvailableRooms.Controls.Add(lblAvailableTitle);
             pnlAvailableRooms.Dock = DockStyle.Fill;
             pnlAvailableRooms.Location = new Point(0, 3);
@@ -200,16 +200,16 @@
             lblAvailableDescription.TabIndex = 2;
             lblAvailableDescription.Text = "of 40 rooms";
             // 
-            // label2
+            // lblAvailableValue
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.FromArgb(20, 43, 70);
-            label2.Location = new Point(10, 27);
-            label2.Name = "label2";
-            label2.Size = new Size(64, 50);
-            label2.TabIndex = 1;
-            label2.Text = "12";
+            lblAvailableValue.AutoSize = true;
+            lblAvailableValue.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAvailableValue.ForeColor = Color.FromArgb(20, 43, 70);
+            lblAvailableValue.Location = new Point(10, 27);
+            lblAvailableValue.Name = "lblAvailableValue";
+            lblAvailableValue.Size = new Size(64, 50);
+            lblAvailableValue.TabIndex = 1;
+            lblAvailableValue.Text = "12";
             // 
             // lblAvailableTitle
             // 
@@ -537,14 +537,14 @@
             dgvTodayArrivals.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTodayArrivals.BackgroundColor = Color.White;
             dgvTodayArrivals.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.White;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 8F);
-            dataGridViewCellStyle1.ForeColor = Color.FromArgb(20, 43, 70);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(251, 243, 226);
-            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(20, 43, 70);
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvTodayArrivals.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 8F);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(20, 43, 70);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(251, 243, 226);
+            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(20, 43, 70);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvTodayArrivals.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTodayArrivals.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTodayArrivals.Columns.AddRange(new DataGridViewColumn[] { colArrivalGuest, colArrivalRoom, colArrivalTime, colArrivalStatus });
             dgvTodayArrivals.Dock = DockStyle.Fill;
@@ -1128,7 +1128,7 @@
         private Panel pnlCheckIns;
         private Panel pnlCheckOuts;
         private Label lblAvailableDescription;
-        private Label label2;
+        private Label lblAvailableValue;
         private Label lblAvailableTitle;
         private Label lblOccupancyValue;
         private Label lblOccupancyTitle;

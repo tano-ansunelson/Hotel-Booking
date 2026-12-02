@@ -92,5 +92,27 @@ namespace Hotel_Booking
         {
 
         }
+
+        private void tlpSidebar_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+
+
+        public void SetUser(string fullName, string role)
+        {
+            lblUserName.Text = fullName;
+            lblRole.Text = role;
+
+            var parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            lblUserInitials.Text = parts.Length switch
+            {
+                0 => "?",
+                1 => parts[0][..1].ToUpper(),
+                _ => (parts[0][..1] + parts[^1][..1]).ToUpper()
+            };
+
+        }
     }
 }
