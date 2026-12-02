@@ -15,6 +15,7 @@ public class Guest
     public string? IdNumber { get; set; }
     public string? Nationality { get; set; }
     public string? Address { get; set; }
+    public int Stays { get; set; }
 
     public DateTime CreatedAt { get; set; }
 

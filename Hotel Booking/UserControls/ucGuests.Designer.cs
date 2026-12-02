@@ -28,21 +28,22 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
             tlpGuestsMain = new TableLayoutPanel();
             pnlGuestsHeader = new Panel();
-            lblGuestsSubtitle = new Label();
             lblGuestsTitle = new Label();
             pnlGuestsContent = new Panel();
             tlpGuestsContent = new TableLayoutPanel();
             pnlGuestDetails = new Panel();
+            lblGuestsSubtitle = new Label();
+            lblGuestDetailsTitle = new Label();
             btnClearGuest = new Button();
             btnDeleteGuest = new Button();
             btnUpdateGuest = new Button();
@@ -61,13 +62,12 @@
             lblPhoneNumber = new Label();
             txtLastName = new TextBox();
             lblLastName = new Label();
-            textBox1 = new TextBox();
+            txtFirstName = new TextBox();
             lblFirstName = new Label();
             txtGuestId = new TextBox();
             lblGuestId = new Label();
-            lblGuestDetailsTitle = new Label();
+            tableLayoutPanel1 = new TableLayoutPanel();
             pnlAllGuests = new Panel();
-            lblGuestCount = new Label();
             dgvGuests = new DataGridView();
             colGuestID = new DataGridViewTextBoxColumn();
             colGuestName = new DataGridViewTextBoxColumn();
@@ -75,18 +75,18 @@
             colStays = new DataGridViewTextBoxColumn();
             colPhone = new DataGridViewTextBoxColumn();
             colEmail = new DataGridViewTextBoxColumn();
-            txtSearchGuests = new TextBox();
-            lblAllGuestsTitle = new Label();
-            tableLayoutPanel1 = new TableLayoutPanel();
+            lblGuestCount = new Label();
             panel1 = new Panel();
+            lblAllGuestsTitle = new Label();
+            txtSearchGuests = new TextBox();
             tlpGuestsMain.SuspendLayout();
             pnlGuestsHeader.SuspendLayout();
             pnlGuestsContent.SuspendLayout();
             tlpGuestsContent.SuspendLayout();
             pnlGuestDetails.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
             pnlAllGuests.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvGuests).BeginInit();
-            tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -117,18 +117,7 @@
             pnlGuestsHeader.Name = "pnlGuestsHeader";
             pnlGuestsHeader.Size = new Size(1070, 73);
             pnlGuestsHeader.TabIndex = 0;
-            // 
-            // lblGuestsSubtitle
-            // 
-            lblGuestsSubtitle.AutoSize = true;
-            lblGuestsSubtitle.BackColor = Color.Transparent;
-            lblGuestsSubtitle.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblGuestsSubtitle.ForeColor = Color.FromArgb(82, 103, 128);
-            lblGuestsSubtitle.Location = new Point(20, 34);
-            lblGuestsSubtitle.Name = "lblGuestsSubtitle";
-            lblGuestsSubtitle.Size = new Size(287, 23);
-            lblGuestsSubtitle.TabIndex = 1;
-            lblGuestsSubtitle.Text = "Add, edit and look up guest records.";
+            pnlGuestsHeader.Paint += pnlGuestsHeader_Paint;
             // 
             // lblGuestsTitle
             // 
@@ -191,7 +180,7 @@
             pnlGuestDetails.Controls.Add(lblPhoneNumber);
             pnlGuestDetails.Controls.Add(txtLastName);
             pnlGuestDetails.Controls.Add(lblLastName);
-            pnlGuestDetails.Controls.Add(textBox1);
+            pnlGuestDetails.Controls.Add(txtFirstName);
             pnlGuestDetails.Controls.Add(lblFirstName);
             pnlGuestDetails.Controls.Add(txtGuestId);
             pnlGuestDetails.Controls.Add(lblGuestId);
@@ -202,6 +191,30 @@
             pnlGuestDetails.Padding = new Padding(15);
             pnlGuestDetails.Size = new Size(412, 685);
             pnlGuestDetails.TabIndex = 0;
+            // 
+            // lblGuestsSubtitle
+            // 
+            lblGuestsSubtitle.AutoSize = true;
+            lblGuestsSubtitle.BackColor = Color.Transparent;
+            lblGuestsSubtitle.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblGuestsSubtitle.ForeColor = Color.FromArgb(82, 103, 128);
+            lblGuestsSubtitle.Location = new Point(20, 34);
+            lblGuestsSubtitle.Name = "lblGuestsSubtitle";
+            lblGuestsSubtitle.Size = new Size(287, 23);
+            lblGuestsSubtitle.TabIndex = 1;
+            lblGuestsSubtitle.Text = "Add, edit and look up guest records.";
+            // 
+            // lblGuestDetailsTitle
+            // 
+            lblGuestDetailsTitle.AutoSize = true;
+            lblGuestDetailsTitle.BackColor = Color.Transparent;
+            lblGuestDetailsTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblGuestDetailsTitle.ForeColor = Color.FromArgb(25, 47, 73);
+            lblGuestDetailsTitle.Location = new Point(20, 6);
+            lblGuestDetailsTitle.Name = "lblGuestDetailsTitle";
+            lblGuestDetailsTitle.Size = new Size(138, 28);
+            lblGuestDetailsTitle.TabIndex = 0;
+            lblGuestDetailsTitle.Text = "Guest Details";
             // 
             // btnClearGuest
             // 
@@ -377,12 +390,12 @@
             lblLastName.TabIndex = 5;
             lblLastName.Text = "Last name";
             // 
-            // textBox1
+            // txtFirstName
             // 
-            textBox1.Location = new Point(20, 167);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(140, 30);
-            textBox1.TabIndex = 4;
+            txtFirstName.Location = new Point(20, 167);
+            txtFirstName.Name = "txtFirstName";
+            txtFirstName.Size = new Size(140, 30);
+            txtFirstName.TabIndex = 4;
             // 
             // lblFirstName
             // 
@@ -414,173 +427,6 @@
             lblGuestId.TabIndex = 1;
             lblGuestId.Text = "Guest ID";
             // 
-            // lblGuestDetailsTitle
-            // 
-            lblGuestDetailsTitle.AutoSize = true;
-            lblGuestDetailsTitle.BackColor = Color.Transparent;
-            lblGuestDetailsTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblGuestDetailsTitle.ForeColor = Color.FromArgb(25, 47, 73);
-            lblGuestDetailsTitle.Location = new Point(20, 6);
-            lblGuestDetailsTitle.Name = "lblGuestDetailsTitle";
-            lblGuestDetailsTitle.Size = new Size(138, 28);
-            lblGuestDetailsTitle.TabIndex = 0;
-            lblGuestDetailsTitle.Text = "Guest Details";
-            // 
-            // pnlAllGuests
-            // 
-            pnlAllGuests.BackColor = Color.White;
-            pnlAllGuests.Controls.Add(dgvGuests);
-            pnlAllGuests.Dock = DockStyle.Fill;
-            pnlAllGuests.Location = new Point(8, 64);
-            pnlAllGuests.Margin = new Padding(8, 0, 8, 0);
-            pnlAllGuests.Name = "pnlAllGuests";
-            pnlAllGuests.Padding = new Padding(15);
-            pnlAllGuests.Size = new Size(620, 584);
-            pnlAllGuests.TabIndex = 1;
-            pnlAllGuests.Paint += pnlAllGuests_Paint;
-            // 
-            // lblGuestCount
-            // 
-            lblGuestCount.AutoSize = true;
-            lblGuestCount.Font = new Font("Segoe UI", 9F);
-            lblGuestCount.ForeColor = Color.FromArgb(82, 103, 128);
-            lblGuestCount.Location = new Point(3, 648);
-            lblGuestCount.Name = "lblGuestCount";
-            lblGuestCount.Size = new Size(170, 20);
-            lblGuestCount.TabIndex = 3;
-            lblGuestCount.Text = "Showing 11 of 18 guests";
-            lblGuestCount.Click += lblGuestCount_Click;
-            // 
-            // dgvGuests
-            // 
-            dgvGuests.AllowUserToAddRows = false;
-            dgvGuests.AllowUserToDeleteRows = false;
-            dgvGuests.AllowUserToResizeRows = false;
-            dgvGuests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvGuests.BackgroundColor = Color.White;
-            dgvGuests.BorderStyle = BorderStyle.None;
-            dgvGuests.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgvGuests.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(245, 242, 236);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle1.ForeColor = Color.FromArgb(82, 103, 128);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(245, 242, 236);
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvGuests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dgvGuests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvGuests.Columns.AddRange(new DataGridViewColumn[] { colGuestID, colGuestName, colNationality, colStays, colPhone, colEmail });
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = Color.FromArgb(25, 47, 73);
-            dataGridViewCellStyle8.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle8.Padding = new Padding(4, 0, 4, 0);
-            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(250, 242, 222);
-            dataGridViewCellStyle8.SelectionForeColor = Color.FromArgb(25, 47, 73);
-            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
-            dgvGuests.DefaultCellStyle = dataGridViewCellStyle8;
-            dgvGuests.Dock = DockStyle.Fill;
-            dgvGuests.EnableHeadersVisualStyles = false;
-            dgvGuests.GridColor = Color.FromArgb(235, 230, 222);
-            dgvGuests.Location = new Point(15, 15);
-            dgvGuests.MultiSelect = false;
-            dgvGuests.Name = "dgvGuests";
-            dgvGuests.ReadOnly = true;
-            dgvGuests.RowHeadersVisible = false;
-            dgvGuests.RowHeadersWidth = 51;
-            dgvGuests.RowTemplate.Height = 35;
-            dgvGuests.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvGuests.Size = new Size(590, 554);
-            dgvGuests.TabIndex = 2;
-            dgvGuests.CellContentClick += dgvGuests_CellContentClick;
-            // 
-            // colGuestID
-            // 
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colGuestID.DefaultCellStyle = dataGridViewCellStyle2;
-            colGuestID.HeaderText = "ID";
-            colGuestID.MinimumWidth = 6;
-            colGuestID.Name = "colGuestID";
-            colGuestID.ReadOnly = true;
-            colGuestID.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colGuestName
-            // 
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colGuestName.DefaultCellStyle = dataGridViewCellStyle3;
-            colGuestName.HeaderText = "NAME";
-            colGuestName.MinimumWidth = 6;
-            colGuestName.Name = "colGuestName";
-            colGuestName.ReadOnly = true;
-            colGuestName.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colNationality
-            // 
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colNationality.DefaultCellStyle = dataGridViewCellStyle4;
-            colNationality.HeaderText = "NATIONALITY";
-            colNationality.MinimumWidth = 6;
-            colNationality.Name = "colNationality";
-            colNationality.ReadOnly = true;
-            colNationality.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colStays
-            // 
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colStays.DefaultCellStyle = dataGridViewCellStyle5;
-            colStays.HeaderText = "STAYS";
-            colStays.MinimumWidth = 6;
-            colStays.Name = "colStays";
-            colStays.ReadOnly = true;
-            colStays.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colPhone
-            // 
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colPhone.DefaultCellStyle = dataGridViewCellStyle6;
-            colPhone.HeaderText = "PHONE";
-            colPhone.MinimumWidth = 6;
-            colPhone.Name = "colPhone";
-            colPhone.ReadOnly = true;
-            colPhone.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colEmail
-            // 
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colEmail.DefaultCellStyle = dataGridViewCellStyle7;
-            colEmail.HeaderText = "EMAIL";
-            colEmail.MinimumWidth = 6;
-            colEmail.Name = "colEmail";
-            colEmail.ReadOnly = true;
-            colEmail.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // txtSearchGuests
-            // 
-            txtSearchGuests.BorderStyle = BorderStyle.FixedSingle;
-            txtSearchGuests.Location = new Point(141, 13);
-            txtSearchGuests.Name = "txtSearchGuests";
-            txtSearchGuests.PlaceholderText = "Search by name, phone or ID";
-            txtSearchGuests.Size = new Size(474, 30);
-            txtSearchGuests.TabIndex = 1;
-            // 
-            // lblAllGuestsTitle
-            // 
-            lblAllGuestsTitle.AutoSize = true;
-            lblAllGuestsTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblAllGuestsTitle.ForeColor = Color.FromArgb(25, 47, 73);
-            lblAllGuestsTitle.Location = new Point(13, 15);
-            lblAllGuestsTitle.Name = "lblAllGuestsTitle";
-            lblAllGuestsTitle.Size = new Size(107, 28);
-            lblAllGuestsTitle.TabIndex = 0;
-            lblAllGuestsTitle.Text = "All Guests";
-            // 
             // tableLayoutPanel1
             // 
             tableLayoutPanel1.ColumnCount = 1;
@@ -598,6 +444,141 @@
             tableLayoutPanel1.Size = new Size(636, 679);
             tableLayoutPanel1.TabIndex = 1;
             // 
+            // pnlAllGuests
+            // 
+            pnlAllGuests.BackColor = Color.White;
+            pnlAllGuests.Controls.Add(dgvGuests);
+            pnlAllGuests.Dock = DockStyle.Fill;
+            pnlAllGuests.Location = new Point(8, 64);
+            pnlAllGuests.Margin = new Padding(8, 0, 8, 0);
+            pnlAllGuests.Name = "pnlAllGuests";
+            pnlAllGuests.Padding = new Padding(15);
+            pnlAllGuests.Size = new Size(620, 584);
+            pnlAllGuests.TabIndex = 1;
+            pnlAllGuests.Paint += pnlAllGuests_Paint;
+            // 
+            // dgvGuests
+            // 
+            dgvGuests.AllowUserToAddRows = false;
+            dgvGuests.AllowUserToDeleteRows = false;
+            dgvGuests.AllowUserToResizeRows = false;
+            dgvGuests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvGuests.BackgroundColor = Color.White;
+            dgvGuests.BorderStyle = BorderStyle.None;
+            dgvGuests.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvGuests.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = Color.FromArgb(245, 242, 236);
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle9.ForeColor = Color.FromArgb(82, 103, 128);
+            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(245, 242, 236);
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
+            dgvGuests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dgvGuests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvGuests.Columns.AddRange(new DataGridViewColumn[] { colGuestID, colGuestName, colNationality, colStays, colPhone, colEmail });
+            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle16.BackColor = Color.FromArgb(25, 47, 73);
+            dataGridViewCellStyle16.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle16.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle16.Padding = new Padding(4, 0, 4, 0);
+            dataGridViewCellStyle16.SelectionBackColor = Color.FromArgb(250, 242, 222);
+            dataGridViewCellStyle16.SelectionForeColor = Color.FromArgb(25, 47, 73);
+            dataGridViewCellStyle16.WrapMode = DataGridViewTriState.False;
+            dgvGuests.DefaultCellStyle = dataGridViewCellStyle16;
+            dgvGuests.Dock = DockStyle.Fill;
+            dgvGuests.EnableHeadersVisualStyles = false;
+            dgvGuests.GridColor = Color.FromArgb(235, 230, 222);
+            dgvGuests.Location = new Point(15, 15);
+            dgvGuests.MultiSelect = false;
+            dgvGuests.Name = "dgvGuests";
+            dgvGuests.ReadOnly = true;
+            dgvGuests.RowHeadersVisible = false;
+            dgvGuests.RowHeadersWidth = 51;
+            dgvGuests.RowTemplate.Height = 35;
+            dgvGuests.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvGuests.Size = new Size(590, 554);
+            dgvGuests.TabIndex = 2;
+            dgvGuests.CellContentClick += dgvGuests_CellContentClick;
+            // 
+            // colGuestID
+            // 
+            dataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle10.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colGuestID.DefaultCellStyle = dataGridViewCellStyle10;
+            colGuestID.HeaderText = "ID";
+            colGuestID.MinimumWidth = 6;
+            colGuestID.Name = "colGuestID";
+            colGuestID.ReadOnly = true;
+            colGuestID.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colGuestName
+            // 
+            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colGuestName.DefaultCellStyle = dataGridViewCellStyle11;
+            colGuestName.HeaderText = "NAME";
+            colGuestName.MinimumWidth = 6;
+            colGuestName.Name = "colGuestName";
+            colGuestName.ReadOnly = true;
+            colGuestName.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colNationality
+            // 
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colNationality.DefaultCellStyle = dataGridViewCellStyle12;
+            colNationality.HeaderText = "NATIONALITY";
+            colNationality.MinimumWidth = 6;
+            colNationality.Name = "colNationality";
+            colNationality.ReadOnly = true;
+            colNationality.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colStays
+            // 
+            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle13.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colStays.DefaultCellStyle = dataGridViewCellStyle13;
+            colStays.HeaderText = "STAYS";
+            colStays.MinimumWidth = 6;
+            colStays.Name = "colStays";
+            colStays.ReadOnly = true;
+            colStays.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colPhone
+            // 
+            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle14.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colPhone.DefaultCellStyle = dataGridViewCellStyle14;
+            colPhone.HeaderText = "PHONE";
+            colPhone.MinimumWidth = 6;
+            colPhone.Name = "colPhone";
+            colPhone.ReadOnly = true;
+            colPhone.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colEmail
+            // 
+            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colEmail.DefaultCellStyle = dataGridViewCellStyle15;
+            colEmail.HeaderText = "EMAIL";
+            colEmail.MinimumWidth = 6;
+            colEmail.Name = "colEmail";
+            colEmail.ReadOnly = true;
+            colEmail.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // lblGuestCount
+            // 
+            lblGuestCount.AutoSize = true;
+            lblGuestCount.Font = new Font("Segoe UI", 9F);
+            lblGuestCount.ForeColor = Color.FromArgb(82, 103, 128);
+            lblGuestCount.Location = new Point(3, 648);
+            lblGuestCount.Name = "lblGuestCount";
+            lblGuestCount.Size = new Size(170, 20);
+            lblGuestCount.TabIndex = 3;
+            lblGuestCount.Text = "Showing 11 of 18 guests";
+            lblGuestCount.Click += lblGuestCount_Click;
+            // 
             // panel1
             // 
             panel1.BackColor = Color.White;
@@ -608,6 +589,26 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(630, 58);
             panel1.TabIndex = 3;
+            // 
+            // lblAllGuestsTitle
+            // 
+            lblAllGuestsTitle.AutoSize = true;
+            lblAllGuestsTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAllGuestsTitle.ForeColor = Color.FromArgb(25, 47, 73);
+            lblAllGuestsTitle.Location = new Point(13, 15);
+            lblAllGuestsTitle.Name = "lblAllGuestsTitle";
+            lblAllGuestsTitle.Size = new Size(107, 28);
+            lblAllGuestsTitle.TabIndex = 0;
+            lblAllGuestsTitle.Text = "All Guests";
+            // 
+            // txtSearchGuests
+            // 
+            txtSearchGuests.BorderStyle = BorderStyle.FixedSingle;
+            txtSearchGuests.Location = new Point(141, 13);
+            txtSearchGuests.Name = "txtSearchGuests";
+            txtSearchGuests.PlaceholderText = "Search by name, phone or ID";
+            txtSearchGuests.Size = new Size(474, 30);
+            txtSearchGuests.TabIndex = 1;
             // 
             // ucGuests
             // 
@@ -626,10 +627,10 @@
             tlpGuestsContent.ResumeLayout(false);
             pnlGuestDetails.ResumeLayout(false);
             pnlGuestDetails.PerformLayout();
-            pnlAllGuests.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvGuests).EndInit();
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
+            pnlAllGuests.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvGuests).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);
@@ -651,7 +652,7 @@
         private Label lblGuestId;
         private TextBox txtLastName;
         private Label lblLastName;
-        private TextBox textBox1;
+        private TextBox txtFirstName;
         private Label lblEmail;
         private TextBox txtPhoneNumber;
         private Label lblPhoneNumber;

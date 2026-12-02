@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Hotel_Booking.Models;
+using Hotel_Booking.Repository;
+using Hotel_Booking.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,6 +13,8 @@ namespace Hotel_Booking
 {
     public partial class frmLogin : Form
     {
+        private readonly IUserRepository _users = new UserRepository();
+        private int _failedAttempts;
         public frmLogin()
         {
             this.Dock = DockStyle.Fill;
@@ -53,7 +58,70 @@ namespace Hotel_Booking
         private void btnSignIn_Click(object sender, EventArgs e)
         {
 
+
+
+            lbError.Visible = false;
+            string username = txtUsername.Text.Trim();
+            string password = txtPassword.Text;
+
+
+            if (username.Length == 0 || password.Length == 0)
+            {
+                ShowError("Please enter username and password");
+                return;
+            }
+
+
+            if (_failedAttempts >= 5)
+            {
+                ShowError("Too many failed attempts. Please try again later.");
+                return;
+            }
+
+
+
+            try
+            {
+                User? user = _users.GetByUsername(username);
+
+                if (user == null || !user.IsActive || !PasswordHasher.verify(password, user.PasswordHash))
+                {
+                    _failedAttempts++;
+                    ShowError("Invalid username or password");
+                    txtPassword.Clear();
+                    txtPassword.Focus();
+                    return;
+                }
+
+                _failedAttempts = 0;
+                Session.CurrentUser = user;
+                Hide();
+                var main = new frmMain();
+                main.FormClosed += (s, args) => Close();                //{
+                //    //if (main.LoggedOut)
+                //    //{
+                //    //    Session.CurrentUser = null;
+                //    //    txtPassword.Clear();
+                //    //    Show();
+                //    //}
+                //    else Close();
+                //};
+                main.Close();
+            }
+            catch (Exception ex)
+            {
+                ShowError("Cannot reach the database: " + ex.Message);
+
+            }
         }
+
+
+
+
+
+
+
+
 
 
 
@@ -77,7 +145,9 @@ namespace Hotel_Booking
             c.Region = new Region(path);
         }
 
+        private void lbError_Click(object sender, EventArgs e)
+        {
 
-
+        }
     }
 }
