@@ -50,5 +50,10 @@ namespace Hotel_Booking.UserControls
         {
 
         }
+
+        private void tlpRoomsHeader_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

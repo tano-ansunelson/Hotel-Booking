@@ -39,6 +39,24 @@ public class BookingRepository : IBookingRepository
                 if ((int)check.ExecuteScalar()! > 0)
                     throw new InvalidOperationException("That room was just booked for these dates. Please search again.");
             }
+
+            // the same guest cannot hold two rooms for overlapping dates
+            using (var guestCheck = new SqlCommand(@"
+    SELECT TOP 1 r.RoomNumber
+    FROM dbo.Bookings b
+    JOIN dbo.Rooms r ON r.RoomID = b.RoomID
+    WHERE b.GuestID = @g AND b.Status NOT IN ('Cancelled','CheckedOut')
+      AND @in < b.CheckOutDate AND @out > b.CheckInDate", conn, tx))
+            {
+                guestCheck.Parameters.AddWithValue("@g", b.GuestID);
+                guestCheck.Parameters.AddWithValue("@in", b.CheckInDate.Date);
+                guestCheck.Parameters.AddWithValue("@out", b.CheckOutDate.Date);
+                if (guestCheck.ExecuteScalar() is string existingRoom)
+                    throw new InvalidOperationException(
+                        $"This guest already has a booking for these dates (room {existingRoom}).");
+            }
+
+
             // 2. Save it
             using var cmd = new SqlCommand(@"
                     INSERT INTO dbo.Bookings
@@ -182,6 +200,55 @@ public class BookingRepository : IBookingRepository
         cmd.Parameters.AddWithValue("@id", bookingId);
         conn.Open();
         cmd.ExecuteNonQuery();
+    }
+
+    public List<Booking> GetInHouse() =>
+     Run(Select + "WHERE b.Status = 'CheckedIn' ORDER BY b.CheckOutDate, g.FirstName", _ => { });
+
+    public void CheckIn(int bookingId, DateTime when)
+    {
+        using var conn = Database.CreateConnection();
+        using var cmd = new SqlCommand(@"
+        UPDATE dbo.Bookings SET Status='CheckedIn', ActualCheckIn=@t
+        WHERE BookingID=@id AND Status IN ('Pending','Confirmed')", conn);
+        cmd.Parameters.AddWithValue("@t", when);
+        cmd.Parameters.AddWithValue("@id", bookingId);
+        conn.Open();
+        if (cmd.ExecuteNonQuery() == 0)
+            throw new InvalidOperationException("This booking can no longer be checked in.");
+    }
+
+    // marks the booking CheckedOut and sends the room to Cleaning, in one transaction
+    public void CheckOut(int bookingId, DateTime when)
+    {
+        using var conn = Database.CreateConnection();
+        conn.Open();
+        using var tx = conn.BeginTransaction();
+        try
+        {
+            using (var cmd = new SqlCommand(@"
+            UPDATE dbo.Bookings SET Status='CheckedOut', ActualCheckOut=@t
+            WHERE BookingID=@id AND Status='CheckedIn'", conn, tx))
+            {
+                cmd.Parameters.AddWithValue("@t", when);
+                cmd.Parameters.AddWithValue("@id", bookingId);
+                if (cmd.ExecuteNonQuery() == 0)
+                    throw new InvalidOperationException("This booking is not checked in.");
+            }
+            using (var cmd = new SqlCommand(@"
+            UPDATE dbo.Rooms SET Status='Cleaning'
+            WHERE RoomID = (SELECT RoomID FROM dbo.Bookings WHERE BookingID=@id)", conn, tx))
+            {
+                cmd.Parameters.AddWithValue("@id", bookingId);
+                cmd.ExecuteNonQuery();
+            }
+            tx.Commit();
+        }
+        catch
+        {
+            tx.Rollback();
+            throw;
+        }
     }
 }
 

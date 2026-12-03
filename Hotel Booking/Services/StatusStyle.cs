@@ -7,7 +7,7 @@ namespace Hotel_Booking.Services;
 
 public static class StatusStyle
 {
-
+    public static string Pretty(RoomStatus s) => s == RoomStatus.OutOfService ? "Out of service" : s.ToString();
 
     public static string Pretty(BookingStatus s) => s switch
     {

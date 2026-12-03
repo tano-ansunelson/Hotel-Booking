@@ -221,6 +221,7 @@
             tlpRoomsHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpRoomsHeader.Size = new Size(1182, 68);
             tlpRoomsHeader.TabIndex = 0;
+            tlpRoomsHeader.Paint += tlpRoomsHeader_Paint;
             // 
             // pnlRoomHeader
             // 

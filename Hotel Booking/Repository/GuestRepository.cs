@@ -93,7 +93,45 @@ public class GuestRepository : IGuestRepository
         cmd.ExecuteNonQuery();
     }
 
+    // guests who have no active booking overlapping these dates
+    public List<Guest> GetAvailableForStay(DateTime checkIn, DateTime checkOut)
+    {
+        var list = new List<Guest>();
+        using var conn = Database.CreateConnection();
+        using var cmd = new SqlCommand(@"
+        SELECT g.* FROM dbo.Guests g
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Bookings b
+            WHERE b.GuestID = g.GuestID
+              AND b.Status NOT IN ('Cancelled','CheckedOut')
+              AND @in < b.CheckOutDate AND @out > b.CheckInDate)
+        ORDER BY g.FirstName, g.LastName", conn);
+        cmd.Parameters.AddWithValue("@in", checkIn.Date);
+        cmd.Parameters.AddWithValue("@out", checkOut.Date);
+        conn.Open();
+        using var rd = cmd.ExecuteReader();
+        while (rd.Read())
+        {
+            list.Add(new Guest
+            {
+                GuestID = (int)rd["GuestID"],
+                FirstName = (string)rd["FirstName"],
+                LastName = (string)rd["LastName"],
+                PhoneNumber = (string)rd["PhoneNumber"],
+                Email = rd["Email"] as string,
+                IdType = rd["IdType"] as string,
+                IdNumber = rd["IdNumber"] as string,
+                Nationality = rd["Nationality"] as string,
+                Address = rd["Address"] as string,
+                CreatedAt = (DateTime)rd["CreatedAt"]
+            });
+        }
+        return list;
+    }
 
+
+    public Guest? GetById(int id) =>
+    Search(id.ToString()).FirstOrDefault(g => g.GuestID == id);
 
 
     private static void Bind(SqlCommand cmd, Guest g)
