@@ -28,14 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
             tlpGuestsMain = new TableLayoutPanel();
             pnlGuestsHeader = new Panel();
             lblGuestsTitle = new Label();
@@ -467,25 +468,25 @@
             dgvGuests.BorderStyle = BorderStyle.None;
             dgvGuests.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvGuests.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = Color.FromArgb(245, 242, 236);
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle9.ForeColor = Color.FromArgb(82, 103, 128);
-            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(245, 242, 236);
-            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
-            dgvGuests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(245, 242, 236);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(82, 103, 128);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(245, 242, 236);
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvGuests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvGuests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvGuests.Columns.AddRange(new DataGridViewColumn[] { colGuestID, colGuestName, colNationality, colStays, colPhone, colEmail });
-            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle16.BackColor = Color.FromArgb(25, 47, 73);
-            dataGridViewCellStyle16.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle16.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle16.Padding = new Padding(4, 0, 4, 0);
-            dataGridViewCellStyle16.SelectionBackColor = Color.FromArgb(250, 242, 222);
-            dataGridViewCellStyle16.SelectionForeColor = Color.FromArgb(25, 47, 73);
-            dataGridViewCellStyle16.WrapMode = DataGridViewTriState.False;
-            dgvGuests.DefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.White;
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle8.Padding = new Padding(4, 0, 4, 0);
+            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(250, 242, 222);
+            dataGridViewCellStyle8.SelectionForeColor = Color.FromArgb(25, 47, 73);
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            dgvGuests.DefaultCellStyle = dataGridViewCellStyle8;
             dgvGuests.Dock = DockStyle.Fill;
             dgvGuests.EnableHeadersVisualStyles = false;
             dgvGuests.GridColor = Color.FromArgb(235, 230, 222);
@@ -493,19 +494,27 @@
             dgvGuests.MultiSelect = false;
             dgvGuests.Name = "dgvGuests";
             dgvGuests.ReadOnly = true;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = SystemColors.Control;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
+            dgvGuests.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
             dgvGuests.RowHeadersVisible = false;
             dgvGuests.RowHeadersWidth = 51;
             dgvGuests.RowTemplate.Height = 35;
-            dgvGuests.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvGuests.SelectionMode = DataGridViewSelectionMode.FullColumnSelect;
             dgvGuests.Size = new Size(590, 554);
             dgvGuests.TabIndex = 2;
             dgvGuests.CellContentClick += dgvGuests_CellContentClick;
             // 
             // colGuestID
             // 
-            dataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle10.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colGuestID.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colGuestID.DefaultCellStyle = dataGridViewCellStyle2;
             colGuestID.HeaderText = "ID";
             colGuestID.MinimumWidth = 6;
             colGuestID.Name = "colGuestID";
@@ -514,9 +523,9 @@
             // 
             // colGuestName
             // 
-            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colGuestName.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colGuestName.DefaultCellStyle = dataGridViewCellStyle3;
             colGuestName.HeaderText = "NAME";
             colGuestName.MinimumWidth = 6;
             colGuestName.Name = "colGuestName";
@@ -525,9 +534,9 @@
             // 
             // colNationality
             // 
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colNationality.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colNationality.DefaultCellStyle = dataGridViewCellStyle4;
             colNationality.HeaderText = "NATIONALITY";
             colNationality.MinimumWidth = 6;
             colNationality.Name = "colNationality";
@@ -536,9 +545,9 @@
             // 
             // colStays
             // 
-            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle13.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colStays.DefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colStays.DefaultCellStyle = dataGridViewCellStyle5;
             colStays.HeaderText = "STAYS";
             colStays.MinimumWidth = 6;
             colStays.Name = "colStays";
@@ -547,9 +556,9 @@
             // 
             // colPhone
             // 
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle14.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colPhone.DefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colPhone.DefaultCellStyle = dataGridViewCellStyle6;
             colPhone.HeaderText = "PHONE";
             colPhone.MinimumWidth = 6;
             colPhone.Name = "colPhone";
@@ -558,9 +567,9 @@
             // 
             // colEmail
             // 
-            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            colEmail.DefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            colEmail.DefaultCellStyle = dataGridViewCellStyle7;
             colEmail.HeaderText = "EMAIL";
             colEmail.MinimumWidth = 6;
             colEmail.Name = "colEmail";

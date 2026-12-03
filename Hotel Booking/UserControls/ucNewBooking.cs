@@ -87,6 +87,8 @@ public partial class ucNewBooking : UserControl
         dtpCheckOut.MinDate = minOut;
         UpdateNights();
         ClearSelection();
+        LoadGuests();
+
     }
 
 
@@ -183,8 +185,13 @@ public partial class ucNewBooking : UserControl
 
     private void LoadGuests()
     {
-        cmbBookingGuest.DataSource = _guests.GetAll();
-        cmbBookingGuest.SelectedIndex = -1;
+        if (Nights < 1) return;
+
+        int? keep = (cmbBookingGuest.SelectedItem as Guest)?.GuestID;
+        var available = _guests.GetAvailableForStay(dtpCheckIn.Value, dtpCheckOut.Value);
+
+        cmbBookingGuest.DataSource = available;
+        cmbBookingGuest.SelectedIndex = keep == null ? -1 : available.FindIndex(g => g.GuestID == keep);
     }
 
     private void ClearSummary()
@@ -211,6 +218,7 @@ public partial class ucNewBooking : UserControl
 
     private void ResetForm()
     {
+        LoadGuests();
         cmbBookingGuest.SelectedIndex = -1;
         txtSpecialRequests.Clear();
         SearchRooms();
@@ -259,7 +267,9 @@ public partial class ucNewBooking : UserControl
         catch (InvalidOperationException ex)
         {
             MessageBox.Show(ex.Message, "Room not available");
+            LoadGuests();
             SearchRooms();
+
         }
         catch (Exception ex)
         {

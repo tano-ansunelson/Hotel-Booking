@@ -141,6 +141,7 @@
             tlpCheckInOutMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpCheckInOutMain.Size = new Size(1290, 694);
             tlpCheckInOutMain.TabIndex = 0;
+            tlpCheckInOutMain.Paint += tlpCheckInOutMain_Paint;
             // 
             // pnlCheckInOutHeader
             // 

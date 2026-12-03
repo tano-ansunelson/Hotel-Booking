@@ -12,6 +12,11 @@ namespace Hotel_Booking.Repository
         void UpdateStatus(int bookingId, BookingStatus status);
         List<Booking> GetArrivals(DateTime date);
         List<Booking> GetDepartures(DateTime date);
+
+
+        List<Booking> GetInHouse();
+        void CheckIn(int bookingId, DateTime when);
+        void CheckOut(int bookingId, DateTime when);
         // void UpdateStatus(int bookingId, BookingStatus cancelled);
     }
 }

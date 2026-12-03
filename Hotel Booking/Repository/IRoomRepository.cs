@@ -7,6 +7,11 @@ namespace Hotel_Booking.Repository;
 
 public interface IRoomRepository
 {
+    int Add(Room room);
+    void Update(Room room);
+    void Delete(int roomId);
+    List<RoomType> GetRoomTypes();
+    bool NumberExists(string roomNumber, int? excludeRoomId = null);
 
 
     List<Room> GetAll();

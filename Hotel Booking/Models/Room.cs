@@ -12,6 +12,8 @@ public class Room
     public int RoomTypeID { get; set; }
     public RoomStatus Status { get; set; } = RoomStatus.Available;
     public string? Notes { get; set; }
+
+    public string? Amenities { get; set; }   // comma-separated, e.g. "TV, WiFi, Balcony"
     public string? RoomTypeDescription { get; set; }
 
     //filled by joins, not stored in the room table
