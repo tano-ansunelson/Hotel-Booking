@@ -182,6 +182,7 @@
             lblPaymentsTitle.TabIndex = 0;
             lblPaymentsTitle.Text = "Payments";
             lblPaymentsTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblPaymentsTitle.Click += lblPaymentsTitle_Click;
             // 
             // lblPaymentsSubtitle
             // 

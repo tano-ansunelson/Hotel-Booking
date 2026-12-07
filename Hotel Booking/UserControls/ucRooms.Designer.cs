@@ -1766,6 +1766,7 @@
 
         #endregion
 
+
         private TableLayoutPanel tlpRoomsMain;
         private Panel pnlRoomsHeader;
         private TableLayoutPanel tlpRoomsHeader;
@@ -1880,3 +1881,4 @@
         private Button btnClearRoom;
     }
 }
+

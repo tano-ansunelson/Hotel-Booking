@@ -96,6 +96,7 @@
             Name = "ucRoomCard";
             Padding = new Padding(12);
             Size = new Size(198, 120);
+            Load += ucRoomCard_Load;
             ResumeLayout(false);
             PerformLayout();
         }

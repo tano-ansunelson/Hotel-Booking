@@ -23,7 +23,7 @@ namespace Hotel_Booking
         private void Sidebar_NavigationRequested(string page) => NavigateTo(page);
 
         // one place that switches pages
-        private void NavigateTo(string page)
+        private void NavigateTo(string page, int? bookingId = null)
         {
             UserControl? view = page switch
             {
@@ -33,7 +33,7 @@ namespace Hotel_Booking
                 "CheckInOut" => new ucCheckInOut(),
                 "Guests" => new ucGuests(),
                 "Rooms" => new ucRooms(),
-                "Payments" => new ucPayments(),
+                "Payments" => new ucPayments { PreselectBookingId = bookingId },
                 "Reports" => new ucReports(),
                 _ => null
             };

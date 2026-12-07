@@ -24,5 +24,10 @@ namespace Hotel_Booking.UserControls
         {
 
         }
+
+        private void ucRoomCard_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
